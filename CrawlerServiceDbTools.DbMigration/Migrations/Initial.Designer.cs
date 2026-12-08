@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(CrawlerDbContext))]
-[Migration("20261208121922_Initial")]
+[Migration("20261208122636_Initial")]
 partial class Initial
 {
     /// <inheritdoc />

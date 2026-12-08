@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!--მიგრაციის კოდს EF ავტომატურად აგენერირებს და ანალიზატორის წესებს ვერ დავუქვემდებარებთ-->
-    <NoWarn>$(NoWarn);CA1861;IDE0161</NoWarn>
+    <NoWarn>$(NoWarn);CA1861;IDE0161;S101</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
