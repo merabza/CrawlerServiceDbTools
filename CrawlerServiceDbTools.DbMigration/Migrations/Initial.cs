@@ -1,330 +1,629 @@
-﻿#nullable disable
-
 using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace CrawlerServiceDbTools.DbMigration.Migrations
+#nullable disable
+
+namespace CrawlerServiceDbTools.DbMigration.Migrations;
+
+/// <inheritdoc />
+public partial class Initial : Migration
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    protected override void Up(MigrationBuilder migrationBuilder)
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.CreateTable("Batches",
-                table => new
-                {
-                    BatchId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchName = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false),
-                    IsOpen = table.Column<bool>("bit", nullable: false, defaultValue: false),
-                    AutoCreateNextPart = table.Column<bool>("bit", nullable: false, defaultValue: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Batches", x => x.BatchId);
-                });
+        migrationBuilder.CreateTable(
+            name: "Batches",
+            columns: table => new
+            {
+                BatchId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                IsOpen = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
+                AutoCreateNextPart = table.Column<bool>(type: "bit", nullable: false, defaultValue: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Batches", x => x.BatchId);
+            });
 
-            migrationBuilder.CreateTable("Extensions",
-                table => new
-                {
-                    ExtId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    ExtName = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false),
-                    ExtProhibited = table.Column<bool>("bit", nullable: false, defaultValue: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Extensions", x => x.ExtId);
-                });
+        migrationBuilder.CreateTable(
+            name: "Extensions",
+            columns: table => new
+            {
+                ExtId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                ExtName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                ExtProhibited = table.Column<bool>(type: "bit", nullable: false, defaultValue: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Extensions", x => x.ExtId);
+            });
 
-            migrationBuilder.CreateTable("Hosts",
-                table => new
-                {
-                    HostId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    HostName = table.Column<string>("nvarchar(253)", maxLength: 253, nullable: false),
-                    HostProhibited = table.Column<bool>("bit", nullable: false, defaultValue: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Hosts", x => x.HostId);
-                });
+        migrationBuilder.CreateTable(
+            name: "Hosts",
+            columns: table => new
+            {
+                HostId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                HostName = table.Column<string>(type: "nvarchar(253)", maxLength: 253, nullable: false),
+                HostProhibited = table.Column<bool>(type: "bit", nullable: false, defaultValue: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Hosts", x => x.HostId);
+            });
 
-            migrationBuilder.CreateTable("Schemes",
-                table => new
-                {
-                    SchId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    SchName = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false),
-                    SchProhibited = table.Column<bool>("bit", nullable: false, defaultValue: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Schemes", x => x.SchId);
-                });
+        migrationBuilder.CreateTable(
+            name: "Schemes",
+            columns: table => new
+            {
+                SchId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                SchName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                SchProhibited = table.Column<bool>(type: "bit", nullable: false, defaultValue: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Schemes", x => x.SchId);
+            });
 
-            migrationBuilder.CreateTable("Tasks",
-                table => new
-                {
-                    TaskId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    TaskName = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Tasks", x => x.TaskId);
-                });
+        migrationBuilder.CreateTable(
+            name: "Tasks",
+            columns: table => new
+            {
+                TaskId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                TaskName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Tasks", x => x.TaskId);
+            });
 
-            migrationBuilder.CreateTable("TermTypes",
-                table => new
-                {
-                    TtId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    TtKey = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false),
-                    TtName = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: true)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_TermTypes", x => x.TtId);
-                });
+        migrationBuilder.CreateTable(
+            name: "TermTypes",
+            columns: table => new
+            {
+                TtId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                TtKey = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                TtName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_TermTypes", x => x.TtId);
+            });
 
-            migrationBuilder.CreateTable("BatchParts",
-                table => new
-                {
-                    BpId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchId = table.Column<int>("int", nullable: false),
-                    Created = table.Column<DateTime>("datetime", nullable: false),
-                    Finished = table.Column<DateTime>("datetime", nullable: true)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_BatchParts", x => x.BpId);
-                    table.ForeignKey("FK_BatchParts_Batches_BatchId", x => x.BatchId, "Batches", "BatchId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "BatchParts",
+            columns: table => new
+            {
+                BpId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchId = table.Column<int>(type: "int", nullable: false),
+                Created = table.Column<DateTime>(type: "datetime", nullable: false),
+                Finished = table.Column<DateTime>(type: "datetime", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_BatchParts", x => x.BpId);
+                table.ForeignKey(
+                    name: "FK_BatchParts_Batches_BatchId",
+                    column: x => x.BatchId,
+                    principalTable: "Batches",
+                    principalColumn: "BatchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("HostsByBatches",
-                table => new
-                {
-                    HbbId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchId = table.Column<int>("int", nullable: false),
-                    SchemeId = table.Column<int>("int", nullable: false),
-                    HostId = table.Column<int>("int", nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_HostsByBatches", x => x.HbbId);
-                    table.ForeignKey("FK_HostsByBatches_Batches_BatchId", x => x.BatchId, "Batches", "BatchId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_HostsByBatches_Hosts_HostId", x => x.HostId, "Hosts", "HostId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_HostsByBatches_Schemes_SchemeId", x => x.SchemeId, "Schemes", "SchId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "HostsByBatches",
+            columns: table => new
+            {
+                HbbId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchId = table.Column<int>(type: "int", nullable: false),
+                SchemeId = table.Column<int>(type: "int", nullable: false),
+                HostId = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_HostsByBatches", x => x.HbbId);
+                table.ForeignKey(
+                    name: "FK_HostsByBatches_Batches_BatchId",
+                    column: x => x.BatchId,
+                    principalTable: "Batches",
+                    principalColumn: "BatchId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_HostsByBatches_Hosts_HostId",
+                    column: x => x.HostId,
+                    principalTable: "Hosts",
+                    principalColumn: "HostId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_HostsByBatches_Schemes_SchemeId",
+                    column: x => x.SchemeId,
+                    principalTable: "Schemes",
+                    principalColumn: "SchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("Urls",
-                table => new
-                {
-                    UrlId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    UrlName = table.Column<string>("nvarchar(2048)", maxLength: 2048, nullable: false),
-                    HostId = table.Column<int>("int", nullable: false),
-                    ExtensionId = table.Column<int>("int", nullable: false),
-                    SchemeId = table.Column<int>("int", nullable: false),
-                    UrlHashCode = table.Column<int>("int", nullable: false),
-                    IsSiteMap = table.Column<bool>("bit", nullable: false, defaultValue: false),
-                    IsAllowed = table.Column<bool>("bit", nullable: false, defaultValue: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Urls", x => x.UrlId);
-                    table.ForeignKey("FK_Urls_Extensions_ExtensionId", x => x.ExtensionId, "Extensions", "ExtId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_Urls_Hosts_HostId", x => x.HostId, "Hosts", "HostId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_Urls_Schemes_SchemeId", x => x.SchemeId, "Schemes", "SchId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "PseudoFolders",
+            columns: table => new
+            {
+                PfId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                ParentPseudoFolderId = table.Column<int>(type: "int", nullable: true),
+                SchemeId = table.Column<int>(type: "int", nullable: false),
+                HostId = table.Column<int>(type: "int", nullable: false),
+                FolderPath = table.Column<string>(type: "nvarchar(2048)", maxLength: 2048, nullable: false),
+                FolderHashCode = table.Column<int>(type: "int", nullable: false),
+                WordsCount = table.Column<long>(type: "bigint", nullable: false),
+                PagesCount = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_PseudoFolders", x => x.PfId);
+                table.ForeignKey(
+                    name: "FK_PseudoFolders_Hosts_HostId",
+                    column: x => x.HostId,
+                    principalTable: "Hosts",
+                    principalColumn: "HostId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_PseudoFolders_PseudoFolders_ParentPseudoFolderId",
+                    column: x => x.ParentPseudoFolderId,
+                    principalTable: "PseudoFolders",
+                    principalColumn: "PfId");
+                table.ForeignKey(
+                    name: "FK_PseudoFolders_Schemes_SchemeId",
+                    column: x => x.SchemeId,
+                    principalTable: "Schemes",
+                    principalColumn: "SchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("TaskStartPoints",
-                table => new
-                {
-                    TspId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    TaskId = table.Column<int>("int", nullable: false),
-                    StartPoint = table.Column<string>("nvarchar(2048)", maxLength: 2048, nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_TaskStartPoints", x => x.TspId);
-                    table.ForeignKey("FK_TaskStartPoints_Tasks_TaskId", x => x.TaskId, "Tasks", "TaskId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "TaskStartPoints",
+            columns: table => new
+            {
+                TspId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                TaskId = table.Column<int>(type: "int", nullable: false),
+                StartPoint = table.Column<string>(type: "nvarchar(2048)", maxLength: 2048, nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_TaskStartPoints", x => x.TspId);
+                table.ForeignKey(
+                    name: "FK_TaskStartPoints_Tasks_TaskId",
+                    column: x => x.TaskId,
+                    principalTable: "Tasks",
+                    principalColumn: "TaskId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("Terms",
-                table => new
-                {
-                    TrmId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    TermText = table.Column<string>("nvarchar(50)", maxLength: 50, nullable: false),
-                    termTypeId = table.Column<int>("int", nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Terms", x => x.TrmId);
-                    table.ForeignKey("FK_Terms_TermTypes_termTypeId", x => x.termTypeId, "TermTypes", "TtId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "Terms",
+            columns: table => new
+            {
+                TrmId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                TermText = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                termTypeId = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Terms", x => x.TrmId);
+                table.ForeignKey(
+                    name: "FK_Terms_TermTypes_termTypeId",
+                    column: x => x.termTypeId,
+                    principalTable: "TermTypes",
+                    principalColumn: "TtId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("Robots",
-                table => new
-                {
-                    RbtId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchPartId = table.Column<int>("int", nullable: false),
-                    SchemeId = table.Column<int>("int", nullable: false),
-                    HostId = table.Column<int>("int", nullable: false),
-                    RobotsTxt = table.Column<string>("ntext", nullable: true)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_Robots", x => x.RbtId);
-                    table.ForeignKey("FK_Robots_BatchParts_BatchPartId", x => x.BatchPartId, "BatchParts", "BpId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_Robots_Hosts_HostId", x => x.HostId, "Hosts", "HostId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_Robots_Schemes_SchemeId", x => x.SchemeId, "Schemes", "SchId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "Robots",
+            columns: table => new
+            {
+                RbtId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchPartId = table.Column<int>(type: "int", nullable: false),
+                SchemeId = table.Column<int>(type: "int", nullable: false),
+                HostId = table.Column<int>(type: "int", nullable: false),
+                RobotsTxt = table.Column<string>(type: "ntext", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Robots", x => x.RbtId);
+                table.ForeignKey(
+                    name: "FK_Robots_BatchParts_BatchPartId",
+                    column: x => x.BatchPartId,
+                    principalTable: "BatchParts",
+                    principalColumn: "BpId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_Robots_Hosts_HostId",
+                    column: x => x.HostId,
+                    principalTable: "Hosts",
+                    principalColumn: "HostId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_Robots_Schemes_SchemeId",
+                    column: x => x.SchemeId,
+                    principalTable: "Schemes",
+                    principalColumn: "SchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("ContentsAnalysis",
-                table => new
-                {
-                    CaId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchPartId = table.Column<int>("int", nullable: false),
-                    UrlId = table.Column<int>("int", nullable: false),
-                    ResponseStatusCode = table.Column<int>("int", nullable: false),
-                    Finish = table.Column<DateTime>("datetime", nullable: false),
-                    LastModifiedDateOnServer = table.Column<DateTime>("datetime", nullable: true)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_ContentsAnalysis", x => x.CaId);
-                    table.ForeignKey("FK_ContentsAnalysis_BatchParts_BatchPartId", x => x.BatchPartId, "BatchParts",
-                        "BpId", onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_ContentsAnalysis_Urls_UrlId", x => x.UrlId, "Urls", "UrlId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "Urls",
+            columns: table => new
+            {
+                UrlId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                UrlName = table.Column<string>(type: "nvarchar(2048)", maxLength: 2048, nullable: false),
+                HostId = table.Column<int>(type: "int", nullable: false),
+                ExtensionId = table.Column<int>(type: "int", nullable: false),
+                SchemeId = table.Column<int>(type: "int", nullable: false),
+                UrlHashCode = table.Column<int>(type: "int", nullable: false),
+                IsSiteMap = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
+                IsAllowed = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
+                PseudoFolderId = table.Column<int>(type: "int", nullable: true),
+                WordsCount = table.Column<int>(type: "int", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_Urls", x => x.UrlId);
+                table.ForeignKey(
+                    name: "FK_Urls_Extensions_ExtensionId",
+                    column: x => x.ExtensionId,
+                    principalTable: "Extensions",
+                    principalColumn: "ExtId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_Urls_Hosts_HostId",
+                    column: x => x.HostId,
+                    principalTable: "Hosts",
+                    principalColumn: "HostId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_Urls_PseudoFolders_PseudoFolderId",
+                    column: x => x.PseudoFolderId,
+                    principalTable: "PseudoFolders",
+                    principalColumn: "PfId");
+                table.ForeignKey(
+                    name: "FK_Urls_Schemes_SchemeId",
+                    column: x => x.SchemeId,
+                    principalTable: "Schemes",
+                    principalColumn: "SchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("UrlGraphNodes",
-                table => new
-                {
-                    UgnId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchPartId = table.Column<int>("int", nullable: false),
-                    FromUrlId = table.Column<int>("int", nullable: false),
-                    GotUrlId = table.Column<int>("int", nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_UrlGraphNodes", x => x.UgnId);
-                    table.ForeignKey("FK_UrlGraphNodes_BatchParts_BatchPartId", x => x.BatchPartId, "BatchParts",
-                        "BpId", onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_UrlGraphNodes_Urls_FromUrlId", x => x.FromUrlId, "Urls", "UrlId");
-                    table.ForeignKey("FK_UrlGraphNodes_Urls_GotUrlId", x => x.GotUrlId, "Urls", "UrlId");
-                });
+        migrationBuilder.CreateTable(
+            name: "ContentsAnalysis",
+            columns: table => new
+            {
+                CaId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchPartId = table.Column<int>(type: "int", nullable: false),
+                UrlId = table.Column<int>(type: "int", nullable: false),
+                ResponseStatusCode = table.Column<int>(type: "int", nullable: false),
+                Finish = table.Column<DateTime>(type: "datetime", nullable: false),
+                LastModifiedDateOnServer = table.Column<DateTime>(type: "datetime", nullable: true)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_ContentsAnalysis", x => x.CaId);
+                table.ForeignKey(
+                    name: "FK_ContentsAnalysis_BatchParts_BatchPartId",
+                    column: x => x.BatchPartId,
+                    principalTable: "BatchParts",
+                    principalColumn: "BpId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_ContentsAnalysis_Urls_UrlId",
+                    column: x => x.UrlId,
+                    principalTable: "Urls",
+                    principalColumn: "UrlId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateTable("TermsByUrls",
-                table => new
-                {
-                    TbuId = table.Column<int>("int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
-                    BatchPartId = table.Column<int>("int", nullable: false),
-                    UrlId = table.Column<int>("int", nullable: false),
-                    TermId = table.Column<int>("int", nullable: false),
-                    Position = table.Column<int>("int", nullable: false)
-                }, constraints: table =>
-                {
-                    table.PrimaryKey("PK_TermsByUrls", x => x.TbuId);
-                    table.ForeignKey("FK_TermsByUrls_BatchParts_BatchPartId", x => x.BatchPartId, "BatchParts", "BpId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_TermsByUrls_Terms_TermId", x => x.TermId, "Terms", "TrmId",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey("FK_TermsByUrls_Urls_UrlId", x => x.UrlId, "Urls", "UrlId",
-                        onDelete: ReferentialAction.Cascade);
-                });
+        migrationBuilder.CreateTable(
+            name: "TermsByUrls",
+            columns: table => new
+            {
+                TbuId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchPartId = table.Column<int>(type: "int", nullable: false),
+                UrlId = table.Column<int>(type: "int", nullable: false),
+                TermId = table.Column<int>(type: "int", nullable: false),
+                Position = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_TermsByUrls", x => x.TbuId);
+                table.ForeignKey(
+                    name: "FK_TermsByUrls_BatchParts_BatchPartId",
+                    column: x => x.BatchPartId,
+                    principalTable: "BatchParts",
+                    principalColumn: "BpId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_TermsByUrls_Terms_TermId",
+                    column: x => x.TermId,
+                    principalTable: "Terms",
+                    principalColumn: "TrmId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_TermsByUrls_Urls_UrlId",
+                    column: x => x.UrlId,
+                    principalTable: "Urls",
+                    principalColumn: "UrlId",
+                    onDelete: ReferentialAction.Cascade);
+            });
 
-            migrationBuilder.CreateIndex("IX_Batches_BatchName", "Batches", "BatchName", unique: true);
+        migrationBuilder.CreateTable(
+            name: "UrlGraphNodes",
+            columns: table => new
+            {
+                UgnId = table.Column<int>(type: "int", nullable: false)
+                    .Annotation("SqlServer:Identity", "1, 1"),
+                BatchPartId = table.Column<int>(type: "int", nullable: false),
+                FromUrlId = table.Column<int>(type: "int", nullable: false),
+                GotUrlId = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_UrlGraphNodes", x => x.UgnId);
+                table.ForeignKey(
+                    name: "FK_UrlGraphNodes_BatchParts_BatchPartId",
+                    column: x => x.BatchPartId,
+                    principalTable: "BatchParts",
+                    principalColumn: "BpId",
+                    onDelete: ReferentialAction.Cascade);
+                table.ForeignKey(
+                    name: "FK_UrlGraphNodes_Urls_FromUrlId",
+                    column: x => x.FromUrlId,
+                    principalTable: "Urls",
+                    principalColumn: "UrlId");
+                table.ForeignKey(
+                    name: "FK_UrlGraphNodes_Urls_GotUrlId",
+                    column: x => x.GotUrlId,
+                    principalTable: "Urls",
+                    principalColumn: "UrlId");
+            });
 
-            migrationBuilder.CreateIndex("IX_BatchParts_BatchId_Created", "BatchParts", new[] { "BatchId", "Created" },
-                unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Batches_BatchName",
+            table: "Batches",
+            column: "BatchName",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_ContentsAnalysis_BatchPartId_UrlId", "ContentsAnalysis",
-                new[] { "BatchPartId", "UrlId" }, unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_BatchParts_BatchId_Created",
+            table: "BatchParts",
+            columns: new[] { "BatchId", "Created" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_ContentsAnalysis_UrlId", "ContentsAnalysis", "UrlId");
+        migrationBuilder.CreateIndex(
+            name: "IX_ContentsAnalysis_BatchPartId_UrlId",
+            table: "ContentsAnalysis",
+            columns: new[] { "BatchPartId", "UrlId" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_Extensions_ExtName", "Extensions", "ExtName", unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_ContentsAnalysis_UrlId",
+            table: "ContentsAnalysis",
+            column: "UrlId");
 
-            migrationBuilder.CreateIndex("IX_Hosts_HostName", "Hosts", "HostName", unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Extensions_ExtName",
+            table: "Extensions",
+            column: "ExtName",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_HostsByBatches_BatchId_SchemeId_HostId", "HostsByBatches",
-                new[] { "BatchId", "SchemeId", "HostId" }, unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Hosts_HostName",
+            table: "Hosts",
+            column: "HostName",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_HostsByBatches_HostId", "HostsByBatches", "HostId");
+        migrationBuilder.CreateIndex(
+            name: "IX_HostsByBatches_BatchId_SchemeId_HostId",
+            table: "HostsByBatches",
+            columns: new[] { "BatchId", "SchemeId", "HostId" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_HostsByBatches_SchemeId", "HostsByBatches", "SchemeId");
+        migrationBuilder.CreateIndex(
+            name: "IX_HostsByBatches_HostId",
+            table: "HostsByBatches",
+            column: "HostId");
 
-            migrationBuilder.CreateIndex("IX_Robots_BatchPartId_SchemeId_HostId", "Robots",
-                new[] { "BatchPartId", "SchemeId", "HostId" }, unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_HostsByBatches_SchemeId",
+            table: "HostsByBatches",
+            column: "SchemeId");
 
-            migrationBuilder.CreateIndex("IX_Robots_HostId", "Robots", "HostId");
+        migrationBuilder.CreateIndex(
+            name: "IX_PseudoFolders_FolderHashCode_HostId_SchemeId",
+            table: "PseudoFolders",
+            columns: new[] { "FolderHashCode", "HostId", "SchemeId" });
 
-            migrationBuilder.CreateIndex("IX_Robots_SchemeId", "Robots", "SchemeId");
+        migrationBuilder.CreateIndex(
+            name: "IX_PseudoFolders_HostId",
+            table: "PseudoFolders",
+            column: "HostId");
 
-            migrationBuilder.CreateIndex("IX_Schemes_SchName", "Schemes", "SchName", unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_PseudoFolders_ParentPseudoFolderId",
+            table: "PseudoFolders",
+            column: "ParentPseudoFolderId");
 
-            migrationBuilder.CreateIndex("IX_Tasks_TaskName", "Tasks", "TaskName", unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_PseudoFolders_SchemeId",
+            table: "PseudoFolders",
+            column: "SchemeId");
 
-            migrationBuilder.CreateIndex("IX_TaskStartPoints_TaskId", "TaskStartPoints", "TaskId");
+        migrationBuilder.CreateIndex(
+            name: "IX_Robots_BatchPartId_SchemeId_HostId",
+            table: "Robots",
+            columns: new[] { "BatchPartId", "SchemeId", "HostId" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_Terms_TermText", "Terms", "TermText");
+        migrationBuilder.CreateIndex(
+            name: "IX_Robots_HostId",
+            table: "Robots",
+            column: "HostId");
 
-            migrationBuilder.CreateIndex("IX_Terms_termTypeId", "Terms", "termTypeId");
+        migrationBuilder.CreateIndex(
+            name: "IX_Robots_SchemeId",
+            table: "Robots",
+            column: "SchemeId");
 
-            migrationBuilder.CreateIndex("IX_TermsByUrls_BatchPartId_UrlId_Position", "TermsByUrls",
-                new[] { "BatchPartId", "UrlId", "Position" }, unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Schemes_SchName",
+            table: "Schemes",
+            column: "SchName",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_TermsByUrls_TermId", "TermsByUrls", "TermId");
+        migrationBuilder.CreateIndex(
+            name: "IX_Tasks_TaskName",
+            table: "Tasks",
+            column: "TaskName",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_TermsByUrls_UrlId", "TermsByUrls", "UrlId");
+        migrationBuilder.CreateIndex(
+            name: "IX_TaskStartPoints_TaskId",
+            table: "TaskStartPoints",
+            column: "TaskId");
 
-            migrationBuilder.CreateIndex("IX_TermTypes_TtKey", "TermTypes", "TtKey", unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Terms_TermText",
+            table: "Terms",
+            column: "TermText");
 
-            migrationBuilder.CreateIndex("IX_UrlGraphNodes_BatchPartId_FromUrlId_GotUrlId", "UrlGraphNodes",
-                new[] { "BatchPartId", "FromUrlId", "GotUrlId" }, unique: true);
+        migrationBuilder.CreateIndex(
+            name: "IX_Terms_termTypeId",
+            table: "Terms",
+            column: "termTypeId");
 
-            migrationBuilder.CreateIndex("IX_UrlGraphNodes_FromUrlId", "UrlGraphNodes", "FromUrlId");
+        migrationBuilder.CreateIndex(
+            name: "IX_TermsByUrls_BatchPartId_UrlId_Position",
+            table: "TermsByUrls",
+            columns: new[] { "BatchPartId", "UrlId", "Position" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_UrlGraphNodes_GotUrlId", "UrlGraphNodes", "GotUrlId");
+        migrationBuilder.CreateIndex(
+            name: "IX_TermsByUrls_TermId",
+            table: "TermsByUrls",
+            column: "TermId");
 
-            migrationBuilder.CreateIndex("IX_Urls_ExtensionId", "Urls", "ExtensionId");
+        migrationBuilder.CreateIndex(
+            name: "IX_TermsByUrls_UrlId",
+            table: "TermsByUrls",
+            column: "UrlId");
 
-            migrationBuilder.CreateIndex("IX_Urls_HostId", "Urls", "HostId");
+        migrationBuilder.CreateIndex(
+            name: "IX_TermTypes_TtKey",
+            table: "TermTypes",
+            column: "TtKey",
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_Urls_SchemeId", "Urls", "SchemeId");
+        migrationBuilder.CreateIndex(
+            name: "IX_UrlGraphNodes_BatchPartId_FromUrlId_GotUrlId",
+            table: "UrlGraphNodes",
+            columns: new[] { "BatchPartId", "FromUrlId", "GotUrlId" },
+            unique: true);
 
-            migrationBuilder.CreateIndex("IX_Urls_UrlHashCode_HostId_ExtensionId_SchemeId", "Urls",
-                new[] { "UrlHashCode", "HostId", "ExtensionId", "SchemeId" });
-        }
+        migrationBuilder.CreateIndex(
+            name: "IX_UrlGraphNodes_FromUrlId",
+            table: "UrlGraphNodes",
+            column: "FromUrlId");
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.DropTable("ContentsAnalysis");
+        migrationBuilder.CreateIndex(
+            name: "IX_UrlGraphNodes_GotUrlId",
+            table: "UrlGraphNodes",
+            column: "GotUrlId");
 
-            migrationBuilder.DropTable("HostsByBatches");
+        migrationBuilder.CreateIndex(
+            name: "IX_Urls_ExtensionId",
+            table: "Urls",
+            column: "ExtensionId");
 
-            migrationBuilder.DropTable("Robots");
+        migrationBuilder.CreateIndex(
+            name: "IX_Urls_HostId",
+            table: "Urls",
+            column: "HostId");
 
-            migrationBuilder.DropTable("TaskStartPoints");
+        migrationBuilder.CreateIndex(
+            name: "IX_Urls_PseudoFolderId",
+            table: "Urls",
+            column: "PseudoFolderId");
 
-            migrationBuilder.DropTable("TermsByUrls");
+        migrationBuilder.CreateIndex(
+            name: "IX_Urls_SchemeId",
+            table: "Urls",
+            column: "SchemeId");
 
-            migrationBuilder.DropTable("UrlGraphNodes");
+        migrationBuilder.CreateIndex(
+            name: "IX_Urls_UrlHashCode_HostId_ExtensionId_SchemeId",
+            table: "Urls",
+            columns: new[] { "UrlHashCode", "HostId", "ExtensionId", "SchemeId" });
+    }
 
-            migrationBuilder.DropTable("Tasks");
+    /// <inheritdoc />
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.DropTable(
+            name: "ContentsAnalysis");
 
-            migrationBuilder.DropTable("Terms");
+        migrationBuilder.DropTable(
+            name: "HostsByBatches");
 
-            migrationBuilder.DropTable("BatchParts");
+        migrationBuilder.DropTable(
+            name: "Robots");
 
-            migrationBuilder.DropTable("Urls");
+        migrationBuilder.DropTable(
+            name: "TaskStartPoints");
 
-            migrationBuilder.DropTable("TermTypes");
+        migrationBuilder.DropTable(
+            name: "TermsByUrls");
 
-            migrationBuilder.DropTable("Batches");
+        migrationBuilder.DropTable(
+            name: "UrlGraphNodes");
 
-            migrationBuilder.DropTable("Extensions");
+        migrationBuilder.DropTable(
+            name: "Tasks");
 
-            migrationBuilder.DropTable("Hosts");
+        migrationBuilder.DropTable(
+            name: "Terms");
 
-            migrationBuilder.DropTable("Schemes");
-        }
+        migrationBuilder.DropTable(
+            name: "BatchParts");
+
+        migrationBuilder.DropTable(
+            name: "Urls");
+
+        migrationBuilder.DropTable(
+            name: "TermTypes");
+
+        migrationBuilder.DropTable(
+            name: "Batches");
+
+        migrationBuilder.DropTable(
+            name: "Extensions");
+
+        migrationBuilder.DropTable(
+            name: "PseudoFolders");
+
+        migrationBuilder.DropTable(
+            name: "Hosts");
+
+        migrationBuilder.DropTable(
+            name: "Schemes");
     }
 }
