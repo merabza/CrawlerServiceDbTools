@@ -16,7 +16,7 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208163228_Initial";
+    public override string LastMigrationId => "20261209100047_UrlNameLength4000";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -490,8 +490,8 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UrlName")
                     .IsRequired()
-                    .HasMaxLength(2048)
-                    .HasColumnType("nvarchar(2048)");
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)");
 
                 b.Property<int?>("WordsCount")
                     .HasColumnType("int");
