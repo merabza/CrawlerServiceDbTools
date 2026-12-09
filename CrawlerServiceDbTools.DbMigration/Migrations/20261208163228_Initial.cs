@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261208123209_Initial : Migration
+public partial class _20261208163228_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
