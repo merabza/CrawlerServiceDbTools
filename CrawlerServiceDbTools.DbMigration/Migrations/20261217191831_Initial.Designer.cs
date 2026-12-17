@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(CrawlerDbContext))]
-[Migration("20261217184743_Initial")]
-partial class _20261217184743_Initial
+[Migration("20261217191831_Initial")]
+partial class _20261217191831_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
