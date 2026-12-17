@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261208163228_Initial : Migration
+public partial class _20261217184743_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -265,7 +265,7 @@ public partial class _20261208163228_Initial : Migration
             {
                 UrlId = table.Column<int>(type: "int", nullable: false)
                     .Annotation("SqlServer:Identity", "1, 1"),
-                UrlName = table.Column<string>(type: "nvarchar(2048)", maxLength: 2048, nullable: false),
+                UrlName = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: false),
                 HostId = table.Column<int>(type: "int", nullable: false),
                 ExtensionId = table.Column<int>(type: "int", nullable: false),
                 SchemeId = table.Column<int>(type: "int", nullable: false),
@@ -273,7 +273,12 @@ public partial class _20261208163228_Initial : Migration
                 IsSiteMap = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                 IsAllowed = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                 PseudoFolderId = table.Column<int>(type: "int", nullable: true),
-                WordsCount = table.Column<int>(type: "int", nullable: true)
+                WordsCount = table.Column<int>(type: "int", nullable: true),
+                TotalWordsCount = table.Column<int>(type: "int", nullable: true),
+                LinkWordsCount = table.Column<int>(type: "int", nullable: true),
+                ContentWordsCount = table.Column<int>(type: "int", nullable: true),
+                ContentUniqueWordsCount = table.Column<int>(type: "int", nullable: true),
+                ContentSentencesCount = table.Column<int>(type: "int", nullable: true)
             },
             constraints: table =>
             {

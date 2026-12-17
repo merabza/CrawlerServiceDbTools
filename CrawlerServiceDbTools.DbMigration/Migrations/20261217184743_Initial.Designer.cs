@@ -12,15 +12,15 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(CrawlerDbContext))]
-[Migration("20261209100047_UrlNameLength4000")]
-partial class _20261209100047_UrlNameLength4000
+[Migration("20261217184743_Initial")]
+partial class _20261217184743_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -461,6 +461,15 @@ partial class _20261209100047_UrlNameLength4000
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(urlId);
 
+                b.Property<int?>("ContentSentencesCount")
+                    .HasColumnType("int");
+
+                b.Property<int?>("ContentUniqueWordsCount")
+                    .HasColumnType("int");
+
+                b.Property<int?>("ContentWordsCount")
+                    .HasColumnType("int");
+
                 b.Property<int>("ExtensionId")
                     .HasColumnType("int");
 
@@ -477,10 +486,16 @@ partial class _20261209100047_UrlNameLength4000
                     .HasColumnType("bit")
                     .HasDefaultValue(false);
 
+                b.Property<int?>("LinkWordsCount")
+                    .HasColumnType("int");
+
                 b.Property<int?>("PseudoFolderId")
                     .HasColumnType("int");
 
                 b.Property<int>("SchemeId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("TotalWordsCount")
                     .HasColumnType("int");
 
                 b.Property<int>("UrlHashCode")

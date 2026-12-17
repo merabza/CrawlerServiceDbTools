@@ -16,13 +16,13 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209100047_UrlNameLength4000";
+    public override string LastMigrationId => "20261217184743_Initial";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -463,6 +463,15 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(urlId);
 
+                b.Property<int?>("ContentSentencesCount")
+                    .HasColumnType("int");
+
+                b.Property<int?>("ContentUniqueWordsCount")
+                    .HasColumnType("int");
+
+                b.Property<int?>("ContentWordsCount")
+                    .HasColumnType("int");
+
                 b.Property<int>("ExtensionId")
                     .HasColumnType("int");
 
@@ -479,10 +488,16 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("bit")
                     .HasDefaultValue(false);
 
+                b.Property<int?>("LinkWordsCount")
+                    .HasColumnType("int");
+
                 b.Property<int?>("PseudoFolderId")
                     .HasColumnType("int");
 
                 b.Property<int>("SchemeId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("TotalWordsCount")
                     .HasColumnType("int");
 
                 b.Property<int>("UrlHashCode")
