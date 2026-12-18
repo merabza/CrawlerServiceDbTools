@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 /// <inheritdoc />
-public partial class _20261217201825_Initial : Migration
+public partial class _20261218085546_Initial : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -113,6 +113,25 @@ public partial class _20261217201825_Initial : Migration
                     column: x => x.BatchId,
                     principalTable: "Batches",
                     principalColumn: "BatchId",
+                    onDelete: ReferentialAction.Cascade);
+            });
+
+        migrationBuilder.CreateTable(
+            name: "HostContentBlocks",
+            columns: table => new
+            {
+                HostId = table.Column<int>(type: "int", nullable: false),
+                BlockHash = table.Column<long>(type: "bigint", nullable: false),
+                PagesCount = table.Column<int>(type: "int", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_HostContentBlocks", x => new { x.HostId, x.BlockHash });
+                table.ForeignKey(
+                    name: "FK_HostContentBlocks_Hosts_HostId",
+                    column: x => x.HostId,
+                    principalTable: "Hosts",
+                    principalColumn: "HostId",
                     onDelete: ReferentialAction.Cascade);
             });
 
@@ -585,6 +604,9 @@ public partial class _20261217201825_Initial : Migration
     {
         migrationBuilder.DropTable(
             name: "ContentsAnalysis");
+
+        migrationBuilder.DropTable(
+            name: "HostContentBlocks");
 
         migrationBuilder.DropTable(
             name: "HostsByBatches");

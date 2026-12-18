@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CrawlerServiceDbTools.DbMigration.Migrations;
 
 [DbContext(typeof(CrawlerDbContext))]
-[Migration("20261217201825_Initial")]
-partial class _20261217201825_Initial
+[Migration("20261218085546_Initial")]
+partial class _20261218085546_Initial
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -138,6 +138,22 @@ partial class _20261217201825_Initial
                     .IsUnique();
 
                 b.ToTable("Extensions");
+            });
+
+        modelBuilder.Entity("CrawlerServiceRoot.Domain.HostContentBlocks.HostContentBlock", b =>
+            {
+                b.Property<int>("HostId")
+                    .HasColumnType("int");
+
+                b.Property<long>("BlockHash")
+                    .HasColumnType("bigint");
+
+                b.Property<int>("PagesCount")
+                    .HasColumnType("int");
+
+                b.HasKey("HostId", "BlockHash");
+
+                b.ToTable("HostContentBlocks");
             });
 
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostModels.HostModel", b =>
@@ -554,6 +570,17 @@ partial class _20261217201825_Initial
                 b.Navigation("UrlNavigation");
             });
 
+        modelBuilder.Entity("CrawlerServiceRoot.Domain.HostContentBlocks.HostContentBlock", b =>
+            {
+                b.HasOne("CrawlerServiceRoot.Domain.HostModels.HostModel", "HostNavigation")
+                    .WithMany("HostContentBlocks")
+                    .HasForeignKey("HostId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("HostNavigation");
+            });
+
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostsByBatches.HostByBatch", b =>
             {
                 b.HasOne("CrawlerServiceRoot.Domain.Batches.Batch", "BatchNavigation")
@@ -765,6 +792,8 @@ partial class _20261217201825_Initial
 
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostModels.HostModel", b =>
             {
+                b.Navigation("HostContentBlocks");
+
                 b.Navigation("HostsByBatches");
 
                 b.Navigation("PseudoFolders");
