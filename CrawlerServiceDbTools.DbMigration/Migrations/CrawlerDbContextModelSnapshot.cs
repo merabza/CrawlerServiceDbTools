@@ -16,7 +16,7 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217201825_Initial";
+    public override string LastMigrationId => "20261218080643_HostContentBlocks";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -140,6 +140,22 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Extensions");
+            });
+
+        modelBuilder.Entity("CrawlerServiceRoot.Domain.HostContentBlocks.HostContentBlock", b =>
+            {
+                b.Property<int>("HostId")
+                    .HasColumnType("int");
+
+                b.Property<long>("BlockHash")
+                    .HasColumnType("bigint");
+
+                b.Property<int>("PagesCount")
+                    .HasColumnType("int");
+
+                b.HasKey("HostId", "BlockHash");
+
+                b.ToTable("HostContentBlocks");
             });
 
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostModels.HostModel", b =>
@@ -556,6 +572,17 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("UrlNavigation");
             });
 
+        modelBuilder.Entity("CrawlerServiceRoot.Domain.HostContentBlocks.HostContentBlock", b =>
+            {
+                b.HasOne("CrawlerServiceRoot.Domain.HostModels.HostModel", "HostNavigation")
+                    .WithMany("HostContentBlocks")
+                    .HasForeignKey("HostId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("HostNavigation");
+            });
+
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostsByBatches.HostByBatch", b =>
             {
                 b.HasOne("CrawlerServiceRoot.Domain.Batches.Batch", "BatchNavigation")
@@ -767,6 +794,8 @@ partial class CrawlerDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CrawlerServiceRoot.Domain.HostModels.HostModel", b =>
             {
+                b.Navigation("HostContentBlocks");
+
                 b.Navigation("HostsByBatches");
 
                 b.Navigation("PseudoFolders");
